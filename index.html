@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sachin Kumar | Full Stack Developer</title>
+
+  <meta name="description"
+    content="Sachin Kumar builds responsive websites and web applications using JavaScript, React, Node.js and Tailwind CSS.">
+
+  <meta name="theme-color" content="#f8fafc">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              450: '#10a37f'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #a7f3d0;
+      color: #064e3b;
+    }
+
+    .hero-glow {
+      animation: glow 7s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(25px) scale(1.12);
+      }
+    }
+
+    .floating {
+      animation: floating 5s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card {
+      transition: transform .4s ease, box-shadow .4s ease;
+      transform-style: preserve-3d;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 25px 50px rgba(15, 23, 42, .10);
+    }
+
+    .project-preview img {
+      display: block;
+      transform: scale(1.01);
+    }
+
+    .project-card:hover .project-preview img {
+      transform: scale(1.055);
+    }
+
+    .preview-label {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, .72);
+      padding: 7px 11px;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      backdrop-filter: blur(10px);
+    }
+
+    .profile-ring {
+      background: conic-gradient(from 0deg, #059669, #6ee7b7, #0f766e, #059669);
+      box-shadow: 0 12px 35px rgba(5, 150, 105, .25);
+      animation: profilePulse 5s ease-in-out infinite;
+    }
+
+    .profile-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #10b981, #0f766e);
+    }
+
+    @keyframes profilePulse {
+
+      0%,
+      100% {
+        box-shadow: 0 12px 35px rgba(5, 150, 105, .22);
+      }
+
+      50% {
+        box-shadow: 0 14px 42px rgba(5, 150, 105, .42);
+      }
+    }
+
+    .filter-btn.active {
+      background: #059669;
+      color: white;
+      border-color: #059669;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #059669, #34d399, #047857);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #059669;
+      transition: width .3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .blob {
+      filter: blur(65px);
+      pointer-events: none;
+    }
+
+    .dark body {
+      background: #020617;
+      color: #cbd5e1;
+    }
+
+    .dark .surface {
+      background: #0f172a;
+      border-color: #1e293b;
+    }
+
+    .dark .heading {
+      color: #f8fafc;
+    }
+
+    .dark .muted {
+      color: #94a3b8;
+    }
+
+    .dark .nav-surface {
+      background: rgba(2, 6, 23, .9);
+      border-color: #1e293b;
+    }
+
+    .dark .soft-bg {
+      background: #0f172a;
+    }
+
+    .dark .soft-border {
+      border-color: #1e293b;
+    }
+
+    .dark .filter-btn:not(.active) {
+      background: #0f172a;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+
+    .dark .filter-btn.active {
+      background: #059669;
+      color: white;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-600 antialiased transition-colors duration-300">
+
+  <!-- Navbar -->
+  <header id="navbar"
+    class="nav-surface sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur-xl transition-all duration-300">
+
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+
+      <a href="#home" class="text-2xl font-extrabold tracking-tight heading text-slate-900">
+        Sachin<span class="text-emerald-600">.</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm font-medium md:flex">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#stack" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+
+        <button id="themeToggle" aria-label="Toggle theme"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-lg transition hover:border-emerald-500">
+          ☀
+        </button>
+
+        <a href="#contact"
+          class="hidden rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 sm:inline-flex">
+          Hire Me ↗
+        </a>
+
+        <button id="menuToggle" aria-label="Open navigation menu" aria-expanded="false"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-xl md:hidden">
+          ☰
+        </button>
+
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-6 py-5 dark:bg-slate-950 md:hidden">
+      <nav class="flex flex-col gap-5 text-sm font-medium">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+
+    <div class="blob hero-glow absolute -right-40 top-10 h-96 w-96 rounded-full bg-emerald-300/30"></div>
+    <div class="blob hero-glow absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-teal-200/30"></div>
+
+    <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-5 py-24 lg:grid-cols-2 lg:px-8 lg:py-32">
+
+      <div class="reveal">
+
+        <div
+          class="mb-7 inline-flex items-center gap-3 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+          </span>
+          Available for freelance projects
+        </div>
+
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[.25em] text-emerald-600">
+          Full Stack Developer
+        </p>
+
+        <h1
+          class="max-w-3xl text-5xl font-extrabold leading-[1.12] tracking-tight text-slate-900 md:text-6xl xl:text-7xl heading">
+          Turning ideas into
+          <span class="gradient-text">digital experiences.</span>
+        </h1>
+
+        <p class="mt-7 max-w-xl text-base leading-8 text-slate-500 muted md:text-lg">
+          I'm Sachin Kumar. I build responsive frontends, functional backends and modern websites that help businesses
+          grow online.
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-4">
+
+          <a href="#projects"
+            class="rounded-full bg-emerald-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-1 hover:bg-emerald-700">
+            Explore My Work ↗
+          </a>
+
+          <a href="https://wa.me/917988404151?text=Hello%20Sachin%2C%20I%20would%20like%20to%20discuss%20a%20project."
+            target="_blank" rel="noopener noreferrer"
+            class="rounded-full border border-slate-300 px-7 py-3.5 text-sm font-semibold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-600">
+            Let's Talk
+          </a>
+
+        </div>
+
+        <div class="mt-14 grid max-w-lg grid-cols-3 gap-5 border-t border-slate-200 pt-8 soft-border">
+
+          <div>
+            <h3 class="counter text-3xl font-extrabold text-slate-900 heading" data-target="15" data-suffix="+">0</h3>
+            <p class="mt-2 text-xs text-slate-500 muted">Landing Pages</p>
+          </div>
+
+          <div>
+            <h3 class="counter text-3xl font-extrabold text-slate-900 heading" data-target="2">0</h3>
+            <p class="mt-2 text-xs text-slate-500 muted">Business Websites</p>
+          </div>
+
+          <div>
+            <h3 class="counter text-3xl font-extrabold text-slate-900 heading" data-target="100" data-suffix="%">0</h3>
+            <p class="mt-2 text-xs text-slate-500 muted">Responsive Design</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="relative reveal">
+
+        <div class="floating relative mx-auto max-w-md">
+
+          <div class="absolute -inset-6 rounded-[40px] bg-gradient-to-br from-emerald-200/70 to-teal-100/50 blur-2xl">
+          </div>
+
+          <div
+            class="surface relative rounded-[32px] border border-white bg-white/90 p-6 shadow-2xl shadow-slate-300/40">
+
+            <div class="flex items-center justify-between border-b border-slate-100 pb-5 soft-border">
+              <div>
+                <p class="text-xs text-slate-400 muted">Developer Dashboard</p>
+                <h3 class="mt-1 font-bold heading text-slate-900">Welcome, Sachin!</h3>
+              </div>
+              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-600">Online</span>
+            </div>
+
+            <div class="py-8 text-center">
+
+              <div class="profile-ring mx-auto h-36 w-36 overflow-hidden rounded-full p-1">
+                <img src="assets/sachin.jpg" alt="Sachin Kumar" class="h-full w-full rounded-full object-cover"
+                  loading="eager"
+                  onerror="this.style.display='none'; this.parentElement.classList.add('profile-fallback'); this.parentElement.textContent='SK';">
+              </div>
+
+              <h3 class="mt-5 text-2xl font-bold heading text-slate-900">Sachin Kumar</h3>
+              <p class="mt-2 text-sm text-slate-500 muted">Full Stack Developer</p>
+
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+
+              <div class="rounded-2xl bg-slate-50 p-4 soft-bg">
+                <p class="text-xs text-slate-400 muted">Specialization</p>
+                <p class="mt-2 font-semibold heading text-slate-800">Web Development</p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-50 p-4 soft-bg">
+                <p class="text-xs text-slate-400 muted">Focus</p>
+                <p class="mt-2 font-semibold heading text-slate-800">User Experience</p>
+              </div>
+
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-emerald-800">Currently Building</span>
+                <span class="text-xs text-emerald-600">● Active</span>
+              </div>
+              <p class="mt-2 text-xs text-emerald-700">Modern websites & web applications</p>
+            </div>
+
+          </div>
+
+          <div
+            class="absolute -left-8 top-24 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:block">
+            <p class="text-xs font-semibold text-slate-400">Frontend</p>
+            <p class="mt-1 font-bold text-emerald-600">React + Tailwind</p>
+          </div>
+
+          <div
+            class="absolute -right-8 bottom-24 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:block">
+            <p class="text-xs font-semibold text-slate-400">Backend</p>
+            <p class="mt-1 font-bold text-emerald-600">Node.js</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="bg-white py-24 soft-bg">
+
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+
+      <div class="reveal mx-auto max-w-3xl text-center">
+
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-emerald-600">About Me</p>
+
+        <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 heading md:text-5xl">
+          Building websites with purpose and creativity.
+        </h2>
+
+        <p class="mt-6 text-base leading-8 text-slate-500 muted">
+          I enjoy transforming ideas and designs into interactive digital experiences. My focus is on clean code,
+          responsive layouts, modern interfaces and useful website functionality.
+        </p>
+
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-slate-50 p-8 text-center">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">✦</div>
+          <h3 class="mt-5 text-xl font-bold heading text-slate-900">Creative Thinking</h3>
+          <p class="mt-3 text-sm leading-7 muted text-slate-500">Turning ideas into engaging and modern web experiences.
+          </p>
+        </div>
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-slate-50 p-8 text-center">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">⌘</div>
+          <h3 class="mt-5 text-xl font-bold heading text-slate-900">Clean Development</h3>
+          <p class="mt-3 text-sm leading-7 muted text-slate-500">Building maintainable, functional and responsive
+            websites.</p>
+        </div>
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-slate-50 p-8 text-center">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">↗</div>
+          <h3 class="mt-5 text-xl font-bold heading text-slate-900">Business Focus</h3>
+          <p class="mt-3 text-sm leading-7 muted text-slate-500">Creating digital solutions that help businesses reach
+            customers.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-24">
+
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+
+      <div class="reveal">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-emerald-600">What I Do</p>
+        <h2 class="mt-4 text-4xl font-extrabold tracking-tight heading text-slate-900 md:text-5xl">
+          Services I offer.
+        </h2>
+        <p class="mt-4 max-w-xl text-slate-500 muted">Everything you need to establish and grow your online presence.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div
+          class="surface reveal rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-2 hover:border-emerald-400 hover:shadow-xl">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-2xl">🎨</div>
+          <h3 class="mt-7 text-xl font-bold heading text-slate-900">Figma to Code</h3>
+          <p class="mt-4 text-sm leading-7 muted text-slate-500">Convert designs into accurate, responsive websites.</p>
+        </div>
+
+        <div
+          class="surface reveal rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-2 hover:border-emerald-400 hover:shadow-xl">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-2xl">🌐</div>
+          <h3 class="mt-7 text-xl font-bold heading text-slate-900">Business Websites</h3>
+          <p class="mt-4 text-sm leading-7 muted text-slate-500">Professional websites for businesses and brands.</p>
+        </div>
+
+        <div
+          class="surface reveal rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-2 hover:border-emerald-400 hover:shadow-xl">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-2xl">⚡</div>
+          <h3 class="mt-7 text-xl font-bold heading text-slate-900">Web Applications</h3>
+          <p class="mt-4 text-sm leading-7 muted text-slate-500">Interactive applications with frontend and backend.</p>
+        </div>
+
+        <div
+          class="surface reveal rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-2 hover:border-emerald-400 hover:shadow-xl">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-2xl">🔗</div>
+          <h3 class="mt-7 text-xl font-bold heading text-slate-900">API Integration</h3>
+          <p class="mt-4 text-sm leading-7 muted text-slate-500">Connect APIs, forms, email and third-party services.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="bg-white py-24 soft-bg">
+
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+
+      <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[.2em] text-emerald-600">Portfolio</p>
+          <h2 class="mt-4 text-4xl font-extrabold tracking-tight heading text-slate-900 md:text-5xl">Featured Projects.
+          </h2>
+          <p class="mt-4 text-slate-500 muted">Some of the websites I've built.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+
+          <button
+            class="filter-btn active rounded-full border border-slate-200 px-5 py-2 text-sm font-semibold transition"
+            data-filter="all">All</button>
+
+          <button class="filter-btn rounded-full border border-slate-200 px-5 py-2 text-sm font-semibold transition"
+            data-filter="business">Business</button>
+
+          <button class="filter-btn rounded-full border border-slate-200 px-5 py-2 text-sm font-semibold transition"
+            data-filter="ecommerce">E-commerce</button>
+
+        </div>
+      </div>
+
+      <div id="projectGrid" class="mt-14 grid gap-8 md:grid-cols-2">
+
+        <!-- Project 1 -->
+        <article class="project-card reveal overflow-hidden rounded-3xl border border-slate-200 bg-white surface"
+          data-category="business">
+
+          <div class="project-preview relative h-64 overflow-hidden bg-slate-100">
+            <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fsite3-sepia.vercel.app%2Findex.html?w=1200"
+              alt="MG Captures website preview" loading="lazy"
+              class="h-full w-full object-cover object-top transition duration-700">
+            <span class="preview-label">LIVE WEBSITE PREVIEW</span>
+          </div>
+
+          <div class="p-8">
+
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Business
+                Website</span>
+              <span class="text-xs text-slate-400">HTML · CSS · JS</span>
+            </div>
+
+            <h3 class="mt-5 text-2xl font-bold heading text-slate-900">Photography Studio Website</h3>
+
+            <p class="mt-4 text-sm leading-7 muted text-slate-500">
+              A photography studio website with gallery, service packages, testimonials, FAQ and WhatsApp booking
+              enquiries.
+            </p>
+
+            <a href="https://site3-sepia.vercel.app/index.html" target="_blank" rel="noopener noreferrer"
+              class="mt-7 inline-flex items-center gap-2 font-semibold text-emerald-600 transition hover:gap-4">
+              View Live Project <span>↗</span>
+            </a>
+
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal overflow-hidden rounded-3xl border border-slate-200 bg-white surface"
+          data-category="ecommerce">
+
+          <div class="project-preview relative h-64 overflow-hidden bg-slate-100">
+            <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fsite4-mu-orcin.vercel.app%2Fshop?w=1200"
+              alt="Rivasha Fashion website preview" loading="lazy"
+              class="h-full w-full object-cover object-top transition duration-700">
+            <span class="preview-label">LIVE WEBSITE PREVIEW</span>
+          </div>
+
+          <div class="p-8">
+
+            <div class="flex items-center justify-between gap-3">
+              <span
+                class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">E-commerce</span>
+              <span class="text-xs text-slate-400">HTML · CSS · JS</span>
+            </div>
+
+            <h3 class="mt-5 text-2xl font-bold heading text-slate-900">Fashion Store Website</h3>
+
+            <p class="mt-4 text-sm leading-7 muted text-slate-500">
+              A fashion store website with product cards, pricing, lookbook design and WhatsApp ordering.
+            </p>
+
+            <a href="https://site4-mu-orcin.vercel.app/shop" target="_blank" rel="noopener noreferrer"
+              class="mt-7 inline-flex items-center gap-2 font-semibold text-emerald-600 transition hover:gap-4">
+              View Live Project <span>↗</span>
+            </a>
+
+          </div>
+        </article>
+
+        <!-- Project 3: Bill Central -->
+        <article class="project-card reveal overflow-hidden rounded-3xl border border-slate-200 bg-white surface"
+          data-category="business">
+          <div class="project-preview relative h-64 overflow-hidden bg-slate-100">
+            <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fbill-central-js.vercel.app%2Findex.html?w=1200"
+              alt="Bill Central website preview" loading="lazy"
+              class="h-full w-full object-cover object-top transition duration-700">
+            <span class="preview-label">LIVE WEBSITE PREVIEW</span>
+          </div>
+          <div class="p-8">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Business
+                Website</span>
+              <span class="text-xs text-slate-400">HTML · CSS · JavaScript</span>
+            </div>
+            <h3 class="mt-5 text-2xl font-bold heading text-slate-900">Bill Central</h3>
+            <p class="mt-4 text-sm leading-7 muted text-slate-500">
+              A comparison-focused website for energy, gas and internet plans, designed to help visitors explore
+              available services.
+            </p>
+            <a href="https://bill-central-js.vercel.app/index.html" target="_blank" rel="noopener noreferrer"
+              class="mt-7 inline-flex items-center gap-2 font-semibold text-emerald-600 transition hover:gap-4">
+              View Live Project <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4: Ceramic Home -->
+        <article class="project-card reveal overflow-hidden rounded-3xl border border-slate-200 bg-white surface"
+          data-category="business">
+          <div class="project-preview relative h-64 overflow-hidden bg-slate-100">
+            <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fceramic-home-page.vercel.app%2F?w=1200"
+              alt="Ceramic Home website preview" loading="lazy"
+              class="h-full w-full object-cover object-top transition duration-700">
+            <span class="preview-label">LIVE WEBSITE PREVIEW</span>
+          </div>
+          <div class="p-8">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Interior /
+                Home</span>
+              <span class="text-xs text-slate-400">HTML · CSS · JavaScript</span>
+            </div>
+            <h3 class="mt-5 text-2xl font-bold heading text-slate-900">Ceramic Home</h3>
+            <p class="mt-4 text-sm leading-7 muted text-slate-500">
+              A polished home and ceramic-themed landing page built to present products and create a clear browsing
+              experience.
+            </p>
+            <a href="https://ceramic-home-page.vercel.app/" target="_blank" rel="noopener noreferrer"
+              class="mt-7 inline-flex items-center gap-2 font-semibold text-emerald-600 transition hover:gap-4">
+              View Live Project <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <p id="noProjects" class="mt-10 hidden text-center text-slate-500">No projects found in this category.</p>
+
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section id="stack" class="py-24">
+
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+
+      <div class="reveal text-center">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-emerald-600">My Skills</p>
+        <h2 class="mt-4 text-4xl font-extrabold heading text-slate-900 md:text-5xl">Technologies I work with.</h2>
+      </div>
+
+      <div class="mt-14 grid gap-8 md:grid-cols-3">
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-white p-8">
+          <h3 class="text-xl font-bold heading text-slate-900">Frontend</h3>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="skill">HTML5</span>
+            <span class="skill">CSS3</span>
+            <span class="skill">Tailwind CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">React</span>
+            <span class="skill">Next.js</span>
+            <span class="skill">GSAP</span>
+          </div>
+        </div>
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-white p-8">
+          <h3 class="text-xl font-bold heading text-slate-900">Backend</h3>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="skill">Node.js</span>
+            <span class="skill">Express.js</span>
+            <span class="skill">REST APIs</span>
+            <span class="skill">MongoDB</span>
+          </div>
+        </div>
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-white p-8">
+          <h3 class="text-xl font-bold heading text-slate-900">Tools</h3>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="skill">Figma</span>
+            <span class="skill">Git</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">Vercel</span>
+            <span class="skill">EmailJS</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="bg-white py-24 soft-bg">
+
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+
+      <div class="reveal text-center">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-emerald-600">My Process</p>
+        <h2 class="mt-4 text-4xl font-extrabold heading text-slate-900 md:text-5xl">How we work together.</h2>
+      </div>
+
+      <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-slate-50 p-7">
+          <p class="text-4xl font-extrabold text-emerald-600">01</p>
+          <h3 class="mt-6 text-xl font-bold heading text-slate-900">Discovery</h3>
+          <p class="mt-3 text-sm leading-7 muted text-slate-500">We discuss your idea, requirements, budget and
+            timeline.</p>
+        </div>
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-slate-50 p-7">
+          <p class="text-4xl font-extrabold text-emerald-600">02</p>
+          <h3 class="mt-6 text-xl font-bold heading text-slate-900">Development</h3>
+          <p class="mt-3 text-sm leading-7 muted text-slate-500">I build your website with responsive layouts and
+            functionality.</p>
+        </div>
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-slate-50 p-7">
+          <p class="text-4xl font-extrabold text-emerald-600">03</p>
+          <h3 class="mt-6 text-xl font-bold heading text-slate-900">Review</h3>
+          <p class="mt-3 text-sm leading-7 muted text-slate-500">You review the preview and share feedback.</p>
+        </div>
+
+        <div class="surface reveal rounded-3xl border border-slate-200 bg-slate-50 p-7">
+          <p class="text-4xl font-extrabold text-emerald-600">04</p>
+          <h3 class="mt-6 text-xl font-bold heading text-slate-900">Launch</h3>
+          <p class="mt-3 text-sm leading-7 muted text-slate-500">Your website goes live after final approval.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24">
+
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+
+      <div
+        class="surface reveal relative overflow-hidden rounded-[32px] border border-emerald-100 bg-gradient-to-br from-emerald-50 to-teal-50 p-8 text-center md:p-16">
+
+        <div class="blob absolute -right-20 -top-20 h-72 w-72 rounded-full bg-emerald-300/40"></div>
+
+        <div class="relative">
+
+          <p class="text-sm font-bold uppercase tracking-[.2em] text-emerald-700">Let's Connect</p>
+
+          <h2 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 md:text-6xl">
+            Have a project in mind?
+            <span class="gradient-text">Let's build it.</span>
+          </h2>
+
+          <p class="mx-auto mt-6 max-w-xl leading-8 text-slate-600">
+            Have an idea or design? Let's discuss your project and create something valuable together.
+          </p>
+
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+
+            <a href="mailto:websachin1234@gmail.com"
+              class="rounded-full bg-emerald-600 px-8 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-emerald-700">
+              Email Me ↗
+            </a>
+
+            <a href="https://wa.me/917988404151?text=Hello%20Sachin%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank" rel="noopener noreferrer"
+              class="rounded-full border border-emerald-300 bg-white px-8 py-4 text-sm font-bold text-emerald-700 transition hover:-translate-y-1 hover:bg-emerald-50">
+              WhatsApp Me
+            </a>
+
+          </div>
+
+          <div class="mt-10 space-y-2 text-sm text-slate-600">
+            <p>✉ websachin1234@gmail.com</p>
+            <p>☎ +91 79884 04151</p>
+          </div>
+          <form id="contactForm" class="mx-auto mt-12 max-w-xl space-y-4 text-left">
+            <input id="cName" type="text" placeholder="Your Name" required
+              class="w-full rounded-xl border border-emerald-200 bg-white px-5 py-3 text-sm text-slate-800 outline-none focus:border-emerald-500">
+
+            <input id="cEmail" type="email" placeholder="Your Email" required
+              class="w-full rounded-xl border border-emerald-200 bg-white px-5 py-3 text-sm text-slate-800 outline-none focus:border-emerald-500">
+
+            <textarea id="cMessage" rows="4" placeholder="Your Message" required
+              class="w-full rounded-xl border border-emerald-200 bg-white px-5 py-3 text-sm text-slate-800 outline-none focus:border-emerald-500"></textarea>
+
+            <button type="submit" id="cBtn"
+              class="w-full rounded-full bg-emerald-600 px-8 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-700">
+              Send Message
+            </button>
+
+            <p id="cStatus" class="text-center text-sm"></p>
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-8 soft-bg soft-border">
+
+    <div
+      class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center sm:flex-row lg:px-8">
+
+      <a href="#home" class="text-xl font-extrabold heading text-slate-900">
+        Sachin<span class="text-emerald-600">.</span>
+      </a>
+
+      <p class="text-sm text-slate-500 muted">
+        © 2026 Sachin Kumar. All rights reserved.
+      </p>
+
+      <a href="#home" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700">Back to top ↑</a>
+
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/917988404151?text=Hello%20Sachin%2C%20I%20would%20like%20to%20discuss%20a%20project."
+    target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+    class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-2xl text-white shadow-xl shadow-emerald-600/30 transition hover:scale-110 hover:bg-emerald-700">
+    ☎
+  </a>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top"
+    class="fixed bottom-24 right-7 z-40 hidden h-11 w-11 rounded-full border border-slate-200 bg-white text-lg text-emerald-700 shadow-lg transition hover:-translate-y-1">
+    ↑
+  </button>
+
+  <!-- Tailwind skill styles -->
+  <style>
+    .skill {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 9999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      transition: all .3s ease;
+    }
+
+    .skill:hover {
+      border-color: #059669;
+      background: #ecfdf5;
+      color: #047857;
+      transform: translateY(-3px);
+    }
+
+    .dark .skill {
+      background: #020617;
+      border-color: #334155;
+      color: #cbd5e1;
+    }
+  </style>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile Navbar
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+
+      mobileMenu.classList.toggle('hidden');
+      menuToggle.textContent = isOpen ? '☰' : '✕';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+    });
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      });
+    });
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+
+      const isDark = document.documentElement.classList.contains('dark');
+
+      themeToggle.textContent = isDark ? '☾' : '☀';
+      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+    });
+
+    const savedTheme = localStorage.getItem('portfolio-theme');
+
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      themeToggle.textContent = '☾';
+    }
+
+    // Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const counter = entry.target;
+        const target = Number(counter.dataset.target);
+        const suffix = counter.dataset.suffix || '';
+        const duration = 1500;
+        const start = performance.now();
+
+        function updateCounter(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+
+          counter.textContent = Math.floor(eased * target) + suffix;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          }
+        }
+
+        requestAnimationFrame(updateCounter);
+        counterObserver.unobserve(counter);
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    // Project Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    const noProjects = document.getElementById('noProjects');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        let visibleCount = 0;
+
+        projectCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+
+          card.classList.toggle('hidden', !show);
+
+          if (show) visibleCount++;
+        });
+
+        noProjects.classList.toggle('hidden', visibleCount !== 0);
+      });
+    });
+
+    // 3D Project Card Hover
+    const cards = document.querySelectorAll('.project-card');
+
+    cards.forEach(card => {
+      card.addEventListener('mousemove', event => {
+        if (window.innerWidth < 768) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -3;
+        const rotateY = ((x - centerX) / centerX) * 3;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('hidden', window.scrollY < 400);
+    }, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+
+      navbar.classList.toggle('shadow-md', window.scrollY > 30);
+    }, { passive: true });
+
+    // Contact Form
+    const contactForm = document.getElementById('contactForm');
+    const cBtn = document.getElementById('cBtn');
+    const cStatus = document.getElementById('cStatus');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      cBtn.textContent = 'Sending...';
+      cBtn.disabled = true;
+      cStatus.textContent = '';
+
+      try {
+        const res = await fetch('http://localhost:5000/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('cName').value,
+            email: document.getElementById('cEmail').value,
+            message: document.getElementById('cMessage').value
+          })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          cStatus.textContent = 'Message sent! I will contact you soon.';
+          cStatus.className = 'text-center text-sm text-emerald-700';
+          contactForm.reset();
+        } else {
+          cStatus.textContent = data.error || 'Something went wrong.';
+          cStatus.className = 'text-center text-sm text-red-600';
+        }
+      } catch (err) {
+        cStatus.textContent = 'Could not connect to server.';
+        cStatus.className = 'text-center text-sm text-red-600';
+      }
+
+      cBtn.textContent = 'Send Message';
+      cBtn.disabled = false;
+    });
+
+  </script>
+
+</body>
+
+</html>
