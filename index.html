@@ -1104,15 +1104,16 @@
       cStatus.textContent = '';
 
       try {
-        const res = await fetch('https://portfolio-backend-jztz.onrender.com/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: document.getElementById('cName').value,
-            email: document.getElementById('cEmail').value,
-            message: document.getElementById('cMessage').value
-          })
-        });
+     const res = await fetch('https://api.web3forms.com/submit', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    access_key: 'd4e4d4a2-82ab-4e40-9267-b554a6dfa13d',
+    name: document.getElementById('cName').value,
+    email: document.getElementById('cEmail').value,
+    message: document.getElementById('cMessage').value
+  })
+});
 
         const data = await res.json();
 
